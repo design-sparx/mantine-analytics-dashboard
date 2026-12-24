@@ -1,10 +1,20 @@
 import { MantineTheme, createTheme, rem } from '@mantine/core';
 
+// Augment MantineTheme.other to include the dir custom property
+declare module '@mantine/core' {
+  export interface MantineThemeOther {
+    dir: 'ltr' | 'rtl';
+  }
+}
+
 // Create a dynamic theme that responds to our theme customizer
+export type Direction = 'ltr' | 'rtl';
+
 export const createDynamicTheme = (config: {
   primaryColor: string;
   borderRadius: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   compact: boolean;
+  direction: Direction;
 }): Partial<MantineTheme> | any => {
   const spacingScale = config.compact ? 0.8 : 1;
 
@@ -307,10 +317,10 @@ export const createDynamicTheme = (config: {
     other: {
       // Theme customizer values
       themeConfig: config,
-
       // Custom properties for conditional styling
       sidebarWidth: '300px',
       headerHeight: '60px',
+      dir: config.direction,
 
       // Animation durations
       transitionDuration: '0.3s',
@@ -332,4 +342,5 @@ export const myTheme = createDynamicTheme({
   primaryColor: 'blue',
   borderRadius: 'sm',
   compact: false,
+  direction: 'ltr',
 });

@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/providers/theme';
 
 export const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
-    <DirectionProvider>
+    <DirectionProvider initialDirection="ltr">
       <SystemNotificationsProvider>
         <ThemeProvider>{children}</ThemeProvider>
       </SystemNotificationsProvider>

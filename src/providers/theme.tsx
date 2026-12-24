@@ -13,6 +13,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       primaryColor: 'blue',
       borderRadius: 'sm',
       compact: false,
+      direction: 'ltr',
     });
   }, []);
 

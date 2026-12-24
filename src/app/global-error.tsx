@@ -29,6 +29,7 @@ export default function GlobalError({
             primaryColor: 'blue',
             borderRadius: 'sm',
             compact: false,
+            direction: 'ltr',
           })}
           defaultColorScheme="auto"
         >
