@@ -1,6 +1,6 @@
 import { ColorSchemeScript } from '@mantine/core';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { Inter } from 'next/font/google';
+import { Geist } from 'next/font/google';
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/constants/site';
 import { Providers } from '@/providers';
@@ -18,10 +18,10 @@ import '@mantine/dropzone/styles.css';
 import '@mantine/charts/styles.css';
 import './globals.css';
 
-const inter = Inter({
+const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-geist',
 });
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir={DEFAULT_DIRECTION}
-      className={inter.variable}
+      className={geist.variable}
       suppressHydrationWarning
     >
       <head>
