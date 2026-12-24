@@ -1,7 +1,7 @@
 import ProjectsTable from './ProjectsTable';
 
 import type { ProjectsDto } from '@/types/generated-fixtures';
-import type { StoryObj } from '@storybook/react';
+import type { StoryObj } from '@storybook/nextjs';
 
 // Mock data matching ProjectsDto shape from public/mocks/Projects.json
 const MOCK_PROJECTS = [

@@ -1,6 +1,6 @@
 import InvoiceDetailsCard from './InvoiceDetailsCard';
 
-import type { StoryObj } from '@storybook/react';
+import type { StoryObj } from '@storybook/nextjs';
 
 const MOCKS = {
   id: '8677a3e2-dde3-4d04-8edd-9d0bcf178f89',

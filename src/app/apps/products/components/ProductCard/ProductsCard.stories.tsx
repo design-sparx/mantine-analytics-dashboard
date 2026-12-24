@@ -1,6 +1,6 @@
 import ProductsCard from './ProductsCard';
 
-import type { StoryObj } from '@storybook/react';
+import type { StoryObj } from '@storybook/nextjs';
 
 const MOCKS = {
   id: 'fe2c25c6-2cbc-4c73-9edc-8477af0000a8',

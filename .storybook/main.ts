@@ -1,7 +1,11 @@
-import { resolve } from 'node:path';
-import path from 'path';
+// This file has been automatically migrated to valid ESM format by Storybook.
+import path, { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import type { StorybookConfig } from '@storybook/nextjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const config: StorybookConfig = {
   stories: [
@@ -10,22 +14,20 @@ const config: StorybookConfig = {
     '../src/components/**/*.stories.mdx',
     '../src/components/**/*.stories.@(js|jsx|ts|tsx)',
   ],
+
   addons: [
     '@storybook/addon-links',
-    '@storybook/addon-essentials',
     '@storybook/addon-onboarding',
-    '@storybook/addon-interactions',
-    '@storybook/addon-styling-webpack',
+    '@storybook/addon-docs',
   ],
+
   framework: {
     name: '@storybook/nextjs',
     options: {
       nextConfigPath: resolve(__dirname, '../../next.config.js'),
     },
   },
-  docs: {
-    autodocs: 'tag',
-  },
+
   webpackFinal: async (config, { configType }) => {
     if (!config.resolve) {
       return config;

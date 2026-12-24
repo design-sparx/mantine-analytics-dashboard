@@ -1,4 +1,6 @@
-﻿import next from 'eslint-config-next';
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+import next from 'eslint-config-next';
+import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 
 const config = [
@@ -78,6 +80,7 @@ const config = [
       '.kilo/**',
     ],
   },
+  ...storybook.configs['flat/recommended'],
 ];
 
 export default config;
