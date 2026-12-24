@@ -10,6 +10,8 @@ declare module '@mantine/core' {
 // Create a dynamic theme that responds to our theme customizer
 export type Direction = 'ltr' | 'rtl';
 
+export const DEFAULT_DIRECTION: Direction = 'ltr';
+
 export const createDynamicTheme = (config: {
   primaryColor: string;
   borderRadius: 'xs' | 'sm' | 'md' | 'lg' | 'xl';

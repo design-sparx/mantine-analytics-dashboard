@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/constants/site';
 import { Providers } from '@/providers';
+import { DEFAULT_DIRECTION } from '@/theme';
 
 import type { Metadata, Viewport } from 'next';
 
@@ -53,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      dir="ltr"
+      dir={DEFAULT_DIRECTION}
       className={inter.variable}
       suppressHydrationWarning
     >
