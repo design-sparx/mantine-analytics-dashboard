@@ -8,6 +8,7 @@ import {
   Box,
   Container,
   rem,
+  useDirection,
   useMantineTheme,
 } from '@mantine/core';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
@@ -27,6 +28,7 @@ const SIDEBAR_WIDTH = 300;
 const HEADER_HEIGHT = 60;
 
 export function MainLayout({ children }: Props) {
+  const { dir } = useDirection();
   const theme = useMantineTheme();
   const tablet_match = useMediaQuery('(max-width: 768px)');
   const mobile_match = useMediaQuery('(max-width: 425px)');
@@ -144,7 +146,7 @@ export function MainLayout({ children }: Props) {
             width: SIDEBAR_WIDTH,
             [sidebarPosition]: 0,
             zIndex: shouldOverlay ? 102 : 101,
-            direction: sidebarPosition === 'left' ? 'ltr' : 'rtl',
+            direction: dir,
             transform:
               mobile_match && !mobileOpened
                 ? `translateX(${

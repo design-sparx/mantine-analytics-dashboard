@@ -1,6 +1,8 @@
+'use client';
+
 import { useMemo } from 'react';
 
-import { MantineProvider, MantineTheme } from '@mantine/core';
+import { MantineProvider, MantineTheme, useDirection } from '@mantine/core';
 import { DatesProvider } from '@mantine/dates';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
@@ -8,13 +10,18 @@ import { Notifications } from '@mantine/notifications';
 import { createDynamicTheme } from '@/theme';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const dynamicTheme: MantineTheme = useMemo(() => {
-    return createDynamicTheme({
-      primaryColor: 'blue',
-      borderRadius: 'sm',
-      compact: false,
-    });
-  }, []);
+  const { dir } = useDirection();
+
+  const dynamicTheme: MantineTheme = useMemo(
+    () =>
+      createDynamicTheme({
+        primaryColor: 'blue',
+        borderRadius: 'sm',
+        compact: false,
+        direction: dir,
+      }),
+    [dir],
+  );
 
   return (
     <MantineProvider theme={dynamicTheme} defaultColorScheme="auto">

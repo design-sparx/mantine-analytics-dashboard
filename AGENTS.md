@@ -67,6 +67,7 @@ pnpm generate:component Foo [basic|interactive|table|card]
 ## CI / release
 
 - `pnpm changeset:add` is required for PRs; release PR is created automatically on push to `main`.
+- Changeset bump type defaults to `patch`; use `minor` only for intentional backward-compatible features, and `major` for breaking changes.
 - Chromatic deploys Storybook on PR/push to `main`.
 
 ## Known inconsistencies to avoid

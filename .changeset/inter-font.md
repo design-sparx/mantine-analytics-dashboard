@@ -2,4 +2,4 @@
 'mantine-analytics-dashboard': patch
 ---
 
-Replace the default Open Sans font with Inter, self-hosted via next/font
+Switch default font from Inter to Geist Sans, self-hosted via next/font

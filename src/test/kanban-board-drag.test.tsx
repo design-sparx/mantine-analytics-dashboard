@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import KanbanBoard from '@/components/kanban-board/KanbanBoard';
 
+import type { KanbanTaskDto } from '@/types';
 import type {
   DragEndEvent,
   DragOverEvent,
   DragStartEvent,
 } from '@dnd-kit/core';
-import type { KanbanTaskDto } from '@/types';
 
 /**
  * Regression for https://github.com/design-sparx/mantine-analytics-dashboard/issues/170

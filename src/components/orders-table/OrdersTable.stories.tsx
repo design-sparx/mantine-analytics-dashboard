@@ -1,7 +1,7 @@
 import OrdersTable from './OrdersTable';
 
 import type { OrderDto } from '@/types';
-import type { StoryObj } from '@storybook/react';
+import type { StoryObj } from '@storybook/nextjs';
 
 // Mock data with proper types matching OrderDto
 const MOCK_ORDERS: OrderDto[] = [

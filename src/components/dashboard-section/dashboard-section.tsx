@@ -20,7 +20,11 @@ class SectionErrorBoundary extends Component<
   { children: ReactNode; title: string; onReset: () => void },
   DashboardSectionState
 > {
-  constructor(props: { children: ReactNode; title: string; onReset: () => void }) {
+  constructor(props: {
+    children: ReactNode;
+    title: string;
+    onReset: () => void;
+  }) {
     super(props);
     this.state = { hasError: false, error: null };
   }

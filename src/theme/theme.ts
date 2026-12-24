@@ -1,19 +1,31 @@
 import { MantineTheme, createTheme, rem } from '@mantine/core';
 
+// Augment MantineTheme.other to include the dir custom property
+declare module '@mantine/core' {
+  export interface MantineThemeOther {
+    dir: 'ltr' | 'rtl';
+  }
+}
+
 // Create a dynamic theme that responds to our theme customizer
+export type Direction = 'ltr' | 'rtl';
+
+export const DEFAULT_DIRECTION: Direction = 'ltr';
+
 export const createDynamicTheme = (config: {
   primaryColor: string;
   borderRadius: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   compact: boolean;
+  direction: Direction;
 }): Partial<MantineTheme> | any => {
   const spacingScale = config.compact ? 0.8 : 1;
 
   return createTheme({
     primaryColor: config.primaryColor,
 
-    // Inter is loaded via next/font in src/app/layout.tsx and exposed as --font-inter
+    // Geist Sans is loaded via next/font in src/app/layout.tsx and exposed as --font-geist
     fontFamily:
-      'var(--font-inter), -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji',
+      'var(--font-geist), -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji',
     fontFamilyMonospace:
       'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace',
 
@@ -307,10 +319,10 @@ export const createDynamicTheme = (config: {
     other: {
       // Theme customizer values
       themeConfig: config,
-
       // Custom properties for conditional styling
       sidebarWidth: '300px',
       headerHeight: '60px',
+      dir: config.direction,
 
       // Animation durations
       transitionDuration: '0.3s',
@@ -332,4 +344,5 @@ export const myTheme = createDynamicTheme({
   primaryColor: 'blue',
   borderRadius: 'sm',
   compact: false,
+  direction: 'ltr',
 });

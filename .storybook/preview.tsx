@@ -10,9 +10,9 @@ import 'mantine-datatable/styles.layer.css';
 import React, { useEffect } from 'react';
 
 import { MantineProvider, useMantineColorScheme } from '@mantine/core';
-import { addons } from '@storybook/preview-api';
-import { Preview } from '@storybook/react';
-import { themes } from '@storybook/theming';
+import { Preview } from '@storybook/nextjs';
+import { addons } from 'storybook/preview-api';
+import { themes } from 'storybook/theming';
 import { DARK_MODE_EVENT_NAME } from 'storybook-dark-mode';
 
 // @ts-ignore

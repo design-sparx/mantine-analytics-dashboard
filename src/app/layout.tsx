@@ -1,9 +1,10 @@
 import { ColorSchemeScript } from '@mantine/core';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { Inter } from 'next/font/google';
+import { Geist } from 'next/font/google';
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/constants/site';
 import { Providers } from '@/providers';
+import { DEFAULT_DIRECTION } from '@/theme';
 
 import type { Metadata, Viewport } from 'next';
 
@@ -17,10 +18,10 @@ import '@mantine/dropzone/styles.css';
 import '@mantine/charts/styles.css';
 import './globals.css';
 
-const inter = Inter({
+const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-geist',
 });
 
 export const metadata: Metadata = {
@@ -51,7 +52,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      dir={DEFAULT_DIRECTION}
+      className={geist.variable}
+      suppressHydrationWarning
+    >
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
       </head>

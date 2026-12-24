@@ -1,6 +1,6 @@
 import StatsCard from './StatsCard';
 
-import type { StoryObj } from '@storybook/react';
+import type { StoryObj } from '@storybook/nextjs';
 
 const MOCKS = {
   title: 'Sales Today',
