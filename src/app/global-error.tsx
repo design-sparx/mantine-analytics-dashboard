@@ -23,28 +23,45 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const { dir } = useDirection();
+  const initialDirection =
+    typeof document !== 'undefined' && document.documentElement.dir === 'rtl'
+      ? 'rtl'
+      : DEFAULT_DIRECTION;
 
   return (
-    <html lang="en" dir={dir}>
+    <html lang="en" dir={initialDirection} suppressHydrationWarning>
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
       </head>
       <body>
-        <DirectionProvider initialDirection={DEFAULT_DIRECTION}>
-          <MantineProvider
-            theme={createDynamicTheme({
-              primaryColor: 'blue',
-              borderRadius: 'sm',
-              compact: false,
-              direction: dir,
-            })}
-            defaultColorScheme="auto"
-          >
-            <ErrorPage error={error} reset={reset} />
-          </MantineProvider>
+        <DirectionProvider initialDirection={initialDirection}>
+          <GlobalErrorContent error={error} reset={reset} />
         </DirectionProvider>
       </body>
     </html>
+  );
+}
+
+function GlobalErrorContent({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  const { dir } = useDirection();
+
+  return (
+    <MantineProvider
+      theme={createDynamicTheme({
+        primaryColor: 'blue',
+        borderRadius: 'sm',
+        compact: false,
+        direction: dir,
+      })}
+      defaultColorScheme="auto"
+    >
+      <ErrorPage error={error} reset={reset} />
+    </MantineProvider>
   );
 }
