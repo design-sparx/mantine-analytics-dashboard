@@ -1,6 +1,10 @@
 # Workflow name
 name: 'Chromatic Deployment'
 
+# Restrict default GITHUB_TOKEN permissions (least privilege)
+permissions:
+  contents: read
+
 # Event for the workflow
 on:
   push:
