@@ -12,6 +12,7 @@ import {
   TextInput,
   Tooltip,
   rem,
+  useDirection,
   useMantineColorScheme,
   useMantineTheme,
 } from '@mantine/core';
@@ -20,6 +21,7 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconBell,
+  IconLayout,
   IconMenu2,
   IconMessageCircle,
   IconPower,
@@ -57,6 +59,7 @@ const HeaderNav = (props: HeaderNavProps) => {
   const tablet_match = useMediaQuery('(max-width: 768px)');
   const mobile_match = useMediaQuery('(max-width: 425px)');
   const router = useRouter();
+  const { dir, setDirection } = useDirection();
   const sidebarOverlay = false;
   const sidebarPosition: 'left' | 'right' = 'left';
 
@@ -300,6 +303,12 @@ const HeaderNav = (props: HeaderNavProps) => {
             <Menu.Item leftSection={<IconUser size={16} />}>Profile</Menu.Item>
             <Menu.Item leftSection={<IconSettings size={16} />}>
               Settings
+            </Menu.Item>
+            <Menu.Item
+              leftSection={<IconLayout size={16} />}
+              onClick={() => setDirection(dir === 'ltr' ? 'rtl' : 'ltr')}
+            >
+              Direction: {dir.toUpperCase()}
             </Menu.Item>
             <Menu.Divider />
             <Menu.Item

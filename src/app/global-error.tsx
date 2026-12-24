@@ -1,8 +1,13 @@
 'use client';
 
-import { ColorSchemeScript, MantineProvider } from '@mantine/core';
+import {
+  ColorSchemeScript,
+  DirectionProvider,
+  MantineProvider,
+  useDirection,
+} from '@mantine/core';
 
-import { createDynamicTheme } from '@/theme';
+import { DEFAULT_DIRECTION, createDynamicTheme } from '@/theme';
 
 import ErrorPage from './error';
 
@@ -18,22 +23,27 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { dir } = useDirection();
+
   return (
-    <html lang="en">
+    <html lang="en" dir={dir}>
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
       </head>
       <body>
-        <MantineProvider
-          theme={createDynamicTheme({
-            primaryColor: 'blue',
-            borderRadius: 'sm',
-            compact: false,
-          })}
-          defaultColorScheme="auto"
-        >
-          <ErrorPage error={error} reset={reset} />
-        </MantineProvider>
+        <DirectionProvider initialDirection={DEFAULT_DIRECTION}>
+          <MantineProvider
+            theme={createDynamicTheme({
+              primaryColor: 'blue',
+              borderRadius: 'sm',
+              compact: false,
+              direction: dir,
+            })}
+            defaultColorScheme="auto"
+          >
+            <ErrorPage error={error} reset={reset} />
+          </MantineProvider>
+        </DirectionProvider>
       </body>
     </html>
   );

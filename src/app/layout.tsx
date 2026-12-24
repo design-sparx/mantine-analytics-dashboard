@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/constants/site';
 import { Providers } from '@/providers';
+import { DEFAULT_DIRECTION } from '@/theme';
 
 import type { Metadata, Viewport } from 'next';
 
@@ -51,7 +52,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      dir={DEFAULT_DIRECTION}
+      className={inter.variable}
+      suppressHydrationWarning
+    >
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
       </head>
