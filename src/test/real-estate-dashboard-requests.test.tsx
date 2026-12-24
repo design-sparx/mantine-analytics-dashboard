@@ -143,9 +143,7 @@ describe('RealEstateDashboard request count', () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(6));
 
     // The failing section shows its error alert
-    expect(
-      screen.getByText('Error loading sales trends'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Error loading sales trends')).toBeInTheDocument();
 
     // Sibling sections are unaffected — their headers are still visible
     expect(screen.getByText('Top Locations')).toBeInTheDocument();

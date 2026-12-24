@@ -80,7 +80,10 @@ export function RealEstateDashboard() {
             </DashboardSection>
           </Grid.Col>
           <Grid.Col span={{ base: 12, md: 4 }}>
-            <DashboardSection title="Property Types Distribution" {...PAPER_PROPS}>
+            <DashboardSection
+              title="Property Types Distribution"
+              {...PAPER_PROPS}
+            >
               <PropertyTypesChart
                 data={typesData ?? undefined}
                 error={typesError}

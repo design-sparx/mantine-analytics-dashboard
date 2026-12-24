@@ -2,15 +2,7 @@
 
 import { useEffect } from 'react';
 
-import {
-  Button,
-  Center,
-  Code,
-  Group,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Button, Center, Code, Group, Stack, Text, Title } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 
 function Error({
@@ -29,8 +21,8 @@ function Error({
       <Stack align="center" gap="md" maw={500} ta="center">
         <Title order={3}>Something went wrong</Title>
         <Text size="sm" c="dimmed">
-          The real estate dashboard could not be loaded. Review the error
-          below for more detail.
+          The real estate dashboard could not be loaded. Review the error below
+          for more detail.
         </Text>
         <Code block color="red.1" c="red.7" fz="sm">
           {error.toString()}
